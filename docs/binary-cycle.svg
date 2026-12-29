@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="248" viewBox="0 0 960 248" role="img" aria-labelledby="title desc">
+  <title id="title">One tenth in binary</title>
+  <desc id="desc">Starting with remainder 1, double and divide by 10. Remainders 2, 4, 8, 6 and 2 produce bits 0, 0, 0, 1 and 1. Returning to 2 repeats the four bits 0011.</desc>
+  <rect width="960" height="248" rx="12" fill="#122628"/>
+  <g font-family="ui-monospace, Consolas, monospace" fill="#f0f5ed">
+    <text x="38" y="45" font-size="16" letter-spacing="2" fill="#a2c2bb">DECIMAL TO BINARY</text>
+    <text x="36" y="112" font-size="52" font-weight="bold">0.0<tspan fill="#f7bd70">(0011)</tspan></text>
+    <text x="38" y="169" font-size="19">1 / 10</text>
+    <text x="38" y="203" fill="#a2c2bb" font-size="17">4 repeating bits</text>
+    <path d="M365 32V216" stroke="#43605d"/>
+    <g font-size="15" fill="#a2c2bb"><text x="396" y="80">REMAINDER</text><text x="396" y="179">BIT</text></g>
+    <g stroke="#f7bd70" stroke-width="2" fill="none"><path d="M906 50V27H618V49m-6-7 6 7 6-7"/><path d="M627 202v9H897v-9"/></g>
+    <path stroke="#708e88" stroke-width="1.5" stroke-dasharray="4 4" d="M546 99L582 124 618 99 654 124 690 99 726 124 762 99 798 124 834 99 870 124 906 99"/>
+    <g text-anchor="middle" font-size="26">
+      <text x="546" y="81" fill="#f0f5ed">1</text>
+      <text x="618" y="81" fill="#f7bd70">2</text>
+      <text x="690" y="81" fill="#f0f5ed">4</text>
+      <text x="762" y="81" fill="#f0f5ed">8</text>
+      <text x="834" y="81" fill="#f0f5ed">6</text>
+      <text x="906" y="81" fill="#f7bd70">2</text>
+    </g>
+    <g text-anchor="middle" font-size="32" font-weight="bold">
+      <text x="582" y="180" fill="#f0f5ed">0</text>
+      <text x="654" y="180" fill="#f7bd70">0</text>
+      <text x="726" y="180" fill="#f7bd70">0</text>
+      <text x="798" y="180" fill="#f7bd70">1</text>
+      <text x="870" y="180" fill="#f7bd70">1</text>
+    </g>
+  </g>
+</svg>

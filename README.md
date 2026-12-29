@@ -1,31 +1,30 @@
 # RadixLab
 
-[![CI](https://github.com/Asuka-bit-coder/radixlab/actions/workflows/ci.yml/badge.svg)](https://github.com/Asuka-bit-coder/radixlab/actions/workflows/ci.yml)
+An exact base converter and digital logic workbench. A C++20 engine powers both the command line and a Java 21 / Spring Boot web app.
 
-**Exact radix conversion, digital-logic encodings, and a Boolean Algebra Lab.**
+[Build the CLI](#quick-start) · [Open the web labs](#run-the-java-backend-and-web-ui) · [API](docs/API.md) · [Architecture](docs/ARCHITECTURE.md) · [中文课程](docs/course/00-overview.md) · [CI](https://github.com/Asuka-bit-coder/radixlab/actions/workflows/ci.yml)
 
-RadixLab is an educational systems-software project with three connected purposes:
+![One tenth in binary. The remainder returns to 2 after four steps, so 0011 repeats.](docs/binary-cycle.svg)
 
-1. Convert positional numerals between bases 2 and 36 without floating-point
-   approximation, including exact repeating-cycle and truncation reporting.
-2. Make machine-number and digital-logic encodings experimentally visible:
-   sign-magnitude, ones' complement, two's complement, BCD, reflected Gray code,
-   and parity.
-3. Make Boolean algebra observable: parse expressions into an AST, enumerate
-   truth tables, derive canonical SOP/POS, and verify logical equivalence with
-   concrete counterexamples.
+**How do you know when to stop printing bits?** For decimal `0.1`, the converter starts with the fraction 1/10. Double the remainder, emit the next bit and keep the new remainder. As soon as the same remainder appears twice, every subsequent step will repeat. The CLI prints `0.0(0011)` and marks it exact.
 
-A C++20 engine provides arbitrary-precision arithmetic, bit-level encodings, and
-a Boolean expression parser/evaluator. A Java 21 / Spring Boot service exposes the
-engine over HTTP and serves three interfaces: exact conversion, the Encoding Lab,
-and the Boolean Lab.
+Try the same conversion with a two-bit limit. The CLI prints `0.00` and marks it truncated. [Read the loop](cpp-core/src/radix_converter.cpp) or [check the boundary cases](cpp-core/tests/test_radix_converter.cpp).
 
-```text
-101101.011₂  →  2D.6₁₆          exact, terminating
-0.1₁₀        →  0.0(0011)₂      exact, repeating cycle
--13₁₀        →  11110011₂       two's complement, 8 bits
-59₁₀         →  0101 1001      8421 BCD
-A XOR B      →  (!A & B) | (A & !B)   canonical SOP
+| Experiment | Result | Implementation |
+| --- | --- | --- |
+| Convert binary `101101.011` to hex | `2D.6` | [Rational arithmetic](cpp-core/src/rational_parser.cpp) |
+| Encode −13 in eight-bit two’s complement | `11110011` | [Signed integers](cpp-core/src/encoding/signed_encoding.cpp) |
+| Compare XOR with OR | At `A = B = 1`, XOR gives 0 and OR gives 1 | [Counterexample search](cpp-core/src/boolean/equivalence.cpp) |
+
+## Quick start
+
+With [CMake, a C++20 compiler and Boost](#prerequisites) installed, run these commands from the repository root.
+
+```sh
+cmake -S cpp-core -B cpp-core/build -DCMAKE_BUILD_TYPE=Release
+cmake --build cpp-core/build --parallel 4
+./cpp-core/build/radixlab-cli --input 0.1 --from 10 --to 2
+./cpp-core/build/radixlab-cli boolean equivalent --left 'A ^ B' --right 'A | B' --json
 ```
 
 ## Features
